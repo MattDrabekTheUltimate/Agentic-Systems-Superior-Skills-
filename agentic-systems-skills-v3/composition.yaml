@@ -1,0 +1,136 @@
+schema_version: 1
+hard_precedence:
+- before: agent-workflow-router
+  after: cost-latency-quality-router
+  when: both skills apply and task ownership is not yet fixed
+- before: agent-workflow-router
+  after: tool-surface-design
+  when: both skills apply to a newly designed workflow
+- before: tool-surface-design
+  after: tool-trust-boundary
+  when: both skills apply during capability design
+- before: tool-trust-boundary
+  after: human-checkpoint-policy
+  when: tool or remote-agent trust affects action risk
+- before: evidence-gated-answering
+  after: uncertainty-budget
+  when: factual evidence quality is an input to decision sensitivity
+- before: uncertainty-budget
+  after: adversarial-verifier
+  when: a consequential recommendation is being prepared for release
+- before: agentic-workflow-discovery
+  after: agent-roi-case
+  when: the candidate use case is not yet fixed
+routing_boundaries:
+- skills:
+  - agent-workflow-router
+  - cost-latency-quality-router
+  split: topology and ownership vs execution-plan economics/performance
+- skills:
+  - agent-workflow-router
+  - tool-surface-design
+  split: who/what owns work vs which tools are exposed inside a work stage
+- skills:
+  - agent-handoff-contract
+  - context-budget-manager
+  split: ownership transfer vs same-owner context compression
+- skills:
+  - agent-handoff-contract
+  - durable-run-contract
+  split: ownership transfer vs pause/resume/replay semantics across time
+- skills:
+  - agent-failure-recovery
+  - durable-run-contract
+  split: reactive diagnosis/recovery vs planned durable state machine
+- skills:
+  - tool-surface-design
+  - tool-trust-boundary
+  split: capability exposure/design vs trust/provenance/risk of tool/agent output
+- skills:
+  - tool-trust-boundary
+  - human-checkpoint-policy
+  split: risk evidence/classification vs authorization decision
+- skills:
+  - tool-trust-boundary
+  - sandbox-execution-boundary
+  split: provenance/result trust vs execution isolation and containment
+- skills:
+  - human-checkpoint-policy
+  - sandbox-execution-boundary
+  split: human authorization vs technical runtime isolation
+- skills:
+  - evidence-gated-answering
+  - uncertainty-budget
+  split: support for claims vs sensitivity of a decision to unresolved inputs
+- skills:
+  - evidence-gated-answering
+  - adversarial-verifier
+  split: routine factual grounding vs independent pre-ship falsification
+- skills:
+  - adversarial-verifier
+  - agent-evaluation-design
+  split: one-off near-final attack vs reusable regression/benchmark suite
+- skills:
+  - agent-evaluation-design
+  - agentic-observability
+  split: offline/repeatable eval design vs runtime production telemetry
+- skills:
+  - agentic-observability
+  - ai-adoption-measurement
+  split: per-run agent reliability vs organizational adoption/business behavior
+- skills:
+  - decision-ledger
+  - context-budget-manager
+  split: durable decision rationale/history vs active working-set compaction
+- skills:
+  - decision-ledger
+  - durable-run-contract
+  split: why a decision exists vs exact execution checkpoint/replay state
+- skills:
+  - agentic-workflow-discovery
+  - agent-roi-case
+  split: selecting the intervention vs economics of an already-defined intervention
+- skills:
+  - sales-account-intelligence
+  - evidence-gated-answering
+  split: B2B sales decision workflow vs general evidence discipline
+- skills:
+  - shadow-ai-triage
+  - sandbox-execution-boundary
+  split: enterprise disposition of unauthorized AI vs runtime isolation mechanics
+- skills:
+  - tool-surface-design
+  - human-checkpoint-policy
+  split: which capabilities are exposed to the model vs whether a concrete action needs human authorization
+composition_patterns:
+- name: safe-tool-action
+  sequence:
+  - tool-surface-design
+  - tool-trust-boundary
+  - human-checkpoint-policy
+  note: Select capability surface, classify trust/chain risk, then decide authorization.
+- name: consequential-recommendation
+  sequence:
+  - evidence-gated-answering
+  - uncertainty-budget
+  - adversarial-verifier
+  note: Ground claims, expose decision-flipping uncertainty, then independently attack the result.
+- name: agent-product-case
+  sequence:
+  - agentic-workflow-discovery
+  - agent-roi-case
+  - agent-evaluation-design
+  - agentic-observability
+  note: Discover a bounded intervention, justify economics, define launch evals, then monitor production outcomes.
+- name: durable-sensitive-run
+  sequence:
+  - durable-run-contract
+  - tool-trust-boundary
+  - human-checkpoint-policy
+  note: Define replay-safe state before persisting sensitive approvals/actions.
+- name: production-incident
+  sequence:
+  - agent-failure-recovery
+  - adversarial-verifier
+  - decision-ledger
+  note: Recover safely, challenge the repair, then persist the consequential decision/fix.
